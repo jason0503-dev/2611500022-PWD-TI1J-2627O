@@ -4,5 +4,5 @@ pada pertemuan-11 saya melakukan:
 1. menyalin dan memindahkan isi folder P10 ke P11 sebagai baseline untuk P11. setelah saya menguji url ini http://localhost/pwd/2611500022-PWD-TI1J-2627O/pertemuan-11/ fiturnya berfungsi dengan baik.
 2. membuat file `koneksi.php` dan mencoba memeriksa struktur basis data di phpmyadmin pada pertemuan-11 dan berfungsi.
 3. menentukan parameter koneksi basis data dan mengatur pelaporan kesalahan MySQLi pada Pertemuan-11 dan mengimplementasikan koneksi PHP- MySQL menggunakan MySQLi.
-4. membuat berkas sementara bernama `uji_koneksi.php` pada pertemuan-11 dan menguji koneksi dari PHP ke MySQL dengan file `uji_koneksi.php` dan berhasil tulisan muncul (Koneksi ke basis data berhasil).
+4. membuat berkas sementara bernama `uji_koneksi.php` pada pertemuan-11 dan menguji koneksi dari PHP ke MySQL dengan file `uji_koneksi.php` dan berhasil tulisan muncul (Koneksi ke basis data berhasil), dan menguji koneksi ke basis data gagal dengan mengubah ($database = "db_tidak_tersedia";) pada `koneksi.php` dan berhasil.
 
