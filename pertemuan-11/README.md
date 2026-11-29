@@ -9,4 +9,4 @@ pada pertemuan-11 saya melakukan:
 6. Menjalankan dan menguji kueri SELECT pada kontak menggunakan MySQLi.
 7. menambahkan pemeriksaan kegagalan kueri SELECT dan mencoba mengambil hasil SELECT menggunakan `mysqli_fetch_assoc` hasilnya data kontak berhasil muncul diatas porfil mahasiswa.
 8. mencoba dan menguji menampilkan data menggunakan perulangan foreach dan menampilkan informasi jika data tidak tersedia dan mengamankan atribut data dan berfungsi
-
+9. mengekspor berkas basis data phpmyadmin ke pertemuan-11.
