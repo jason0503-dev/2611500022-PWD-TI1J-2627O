@@ -6,6 +6,7 @@ pada pertemuan-11 saya melakukan:
 3. menentukan parameter koneksi basis data dan mengatur pelaporan kesalahan MySQLi pada Pertemuan-11 dan mengimplementasikan koneksi PHP- MySQL menggunakan MySQLi.
 4. membuat berkas sementara bernama `uji_koneksi.php` pada pertemuan-11 dan menguji koneksi dari PHP ke MySQL dengan file `uji_koneksi.php` dan berhasil tulisan muncul (Koneksi ke basis data berhasil), dan menguji koneksi ke basis data gagal dengan mengubah ($database = "db_tidak_tersedia";) pada `koneksi.php` dan berhasil.
 5. mencoba mengintegrasikan berkas koneksi pada halaman utama pertemuan-11.
-6. Menjalankan dan menguji kueri SELECT pada kontak menggunakan MySQLi
+6. Menjalankan dan menguji kueri SELECT pada kontak menggunakan MySQLi.
+7. 
 
 
