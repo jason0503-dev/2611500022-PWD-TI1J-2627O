@@ -5,5 +5,5 @@ pada pertemuan-11 saya melakukan:
 2. membuat file `koneksi.php` dan mencoba memeriksa struktur basis data di phpmyadmin pada pertemuan-11 dan berfungsi.
 3. menentukan parameter koneksi basis data dan mengatur pelaporan kesalahan MySQLi pada Pertemuan-11 dan mengimplementasikan koneksi PHP- MySQL menggunakan MySQLi.
 4. membuat berkas sementara bernama `uji_koneksi.php` pada pertemuan-11 dan menguji koneksi dari PHP ke MySQL dengan file `uji_koneksi.php` dan berhasil tulisan muncul (Koneksi ke basis data berhasil), dan menguji koneksi ke basis data gagal dengan mengubah ($database = "db_tidak_tersedia";) pada `koneksi.php` dan berhasil.
-5. mencoba mengintegrasikan berkas koneksi pada halaman utama pertemuan-11
+5. mencoba mengintegrasikan berkas koneksi pada halaman utama pertemuan-11.
 
