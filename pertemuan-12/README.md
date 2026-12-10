@@ -13,4 +13,10 @@ pada pertemuan-12 saya melakukan:
 9. Menggunakan `mysqli_prepare()` untuk menyiapkan perintah SQL.
 10. Menggunakan `mysqli_stmt_bind_param()` untuk menghubungkan nilai formulir dengan placeholder.
 11. Memeriksa hasil proses dan menggunakan mysqli_stmt_close() untuk menutup statement.
-12. Mencoba memastikan data berhasil masuk ke database dan memeriksa penanganan jika INSERT gagal.
+12. Mencoba memastikan data berhasil masuk ke database dan memeriksa penanganan jika INSERT gagal dan berhasil muncul `Data berhasil disimpan ke database`.
+13. Mencoba dan menguji menggunakan PRG untuk menghindari pengiriman formulir berulang ketika halaman di refresh dan berhasil.
+14. Mengarahkan pengguna kembali ke halaman formulir setelah data dikirim menggunakan `header("Location: index.php#contact");` dan menncoba menampilkan pesan sementara.
+15. Menguji mempertahankan data yang sudah diketik pengguna ketika formulir gagal divalidasi, sehingga pengguna tidak perlu mengetik ulang dan berhasil.
+16. Menggunakan `htmlspecialchars()` dan fungsi bersihkan untuk mencegah input berbahaya ditampilkan langsung ke halaman.
+17. Menguji apakah PRG, Flash Message, validasi, dan Old Input sudah bekerja dengan benar dan berfungsi.
+
