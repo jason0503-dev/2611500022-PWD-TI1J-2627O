@@ -11,3 +11,5 @@ pada pertemuan-12 saya melakukan:
 7. Mencoba dan menguji validasi dengan memasukkan data yang benar dan salah untuk memastikan sistem bekerja sesuai aturan dan berfungsi.
 8. Menentukan perintah SQL untuk memasukan delapan data formulir ke tabel.
 9. Menggunakan `mysqli_prepare()` untuk menyiapkan perintah SQL.
+10. Menggunakan `mysqli_stmt_bind_param()` untuk menghubungkan nilai formulir dengan placeholder.
+11. 
