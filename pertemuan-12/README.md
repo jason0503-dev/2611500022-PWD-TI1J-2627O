@@ -9,4 +9,5 @@ pada pertemuan-12 saya melakukan:
 5. Melakukan validasi untuk memastikan data yang dikirim sesuai dengan ketentuan.
 6. Menangani input checkbox yang dapat mengirimkan lebih dari satu nilai serta memeriksa nilai yang dikirim.
 7. Mencoba dan menguji validasi dengan memasukkan data yang benar dan salah untuk memastikan sistem bekerja sesuai aturan dan berfungsi.
-8. Menentukan perintah SQL untuk memasukan delapan data formulir ke tabel
+8. Menentukan perintah SQL untuk memasukan delapan data formulir ke tabel.
+9. Menggunakan `mysqli_prepare()` untuk menyiapkan perintah SQL.
