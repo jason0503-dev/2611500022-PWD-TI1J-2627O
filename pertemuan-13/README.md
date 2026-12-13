@@ -126,3 +126,24 @@ ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
 
+## G.1 Penentuan Sumber Nilai Formulir
+**Variabel yang digunakan:**
+| Variabel | Fungsi |
+| ------------------ | ---------------------------------------------------------- |
+| `$modeEdit` | Menentukan apakah URL memuat parameter `id` |
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm` | Menentukan sumber nilai awal formulir |
+| `$oldInput` | Mempertahankan masukan sebelumnya pada formulir tambah |
+**Hasil pemeriksaan kode:**
+- Kode pengambilan `$oldInput` dari session: [Tetap tersedia/Tidak tersedia]
+- Deklarasi `$modeEdit`: [Sesuai/Tidak sesuai]
+- Deklarasi `$recordDitemukan`: [Sesuai/Tidak sesuai]
+- Penentuan `$nilaiForm`: [Sesuai/Tidak sesuai]
+**Catatan hasil pemeriksaan:**
+  [Tuliskan hasil pemeriksaan aktual dan pastikan sumber nilai formulir telah dibedakan antara data
+record hasil SELECT dan old input.]
+**Status pemeriksaan:** [Sesuai/Belum sesuai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+
