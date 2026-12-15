@@ -195,6 +195,16 @@ section {
   cursor: pointer;
 }
 
+.link-batal {
+  display: inline-block;
+  color: #003366;
+  font-weight: bold;
+  padding: 8px 14px;
+  margin: 8px 6px 0 0;
+  border: 1px solid #003366;
+  text-decoration: none;
+}
+
 /* Footer */
 footer {
   background-color: #003366;
