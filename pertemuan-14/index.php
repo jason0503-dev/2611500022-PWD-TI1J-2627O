@@ -66,6 +66,26 @@ if (!$stmtEdit) {
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+// P14: Menentukan operasi formulir (tambah data atau ubah data).
+$aksi = is_string($_POST["aksi"] ?? null)
+? trim($_POST["aksi"])
+: "tambah";
+$modeUpdate = ($aksi === "ubah");
+$idUpdate = null;
+// P14: Memvalidasi kunci utama dari POST khusus operasi UPDATE.
+if ($modeUpdate) {
+$idPost = is_string($_POST["id"] ?? null)
+? trim($_POST["id"])
+: "";
+$idUpdate = filter_var(
+$idPost,
+FILTER_VALIDATE_INT,
+["options" => ["min_range" => 1]]
+);
+if ($idUpdate === false) {
+$errors[] = "ID data tidak valid.";
+}
+}
 // Mengambil data teks dari formulir.
 $nama = is_string($_POST["nama"] ?? null)
 ? trim($_POST["nama"])
@@ -151,11 +171,103 @@ $oldInput = [
 "prodi" => $prodi,
 "pesan" => $pesan
 ];
+// P14: Menyimpan ID agar formulir edit dapat mengenali input lama.
+if ($modeUpdate && $idUpdate !== false) {
+$oldInput["id"] = $idUpdate;
+}
+// P14: Lokasi PRG. Jika UPDATE tidak berhasil, kembali ke formulir edit.
+$lokasiRedirect = "index.php#contact";
+if ($modeUpdate && $idUpdate !== false) {
+$lokasiRedirect = "index.php?id=" . $idUpdate . "#contact";
+}
 if (count($errors) > 0) {
 // Menyimpan pesan kesalahan dan input lama ke session.
 $_SESSION["form_errors"] = $errors;
 $_SESSION["old_input"] = $oldInput;
 unset($_SESSION["status_validasi"]);
+} elseif ($modeUpdate) {
+// P14: Memeriksa bahwa record yang akan diubah masih ada.
+$cekBerhasil = false;
+$recordAda = false;
+$sqlCek = "SELECT id FROM tbl_kontak_2611500022 WHERE id = ?";
+$stmtCek = mysqli_prepare($koneksi, $sqlCek);
+if ($stmtCek) {
+mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
+if (mysqli_stmt_execute($stmtCek)) {
+$hasilCek = mysqli_stmt_get_result($stmtCek);
+if ($hasilCek !== false) {
+$cekBerhasil = true;
+$recordAda = (mysqli_fetch_assoc($hasilCek) !== null);
+mysqli_free_result($hasilCek);
+}
+}
+mysqli_stmt_close($stmtCek);
+}
+if (!$cekBerhasil) {
+$_SESSION["form_errors"] = [
+"Pemeriksaan data sebelum diubah gagal dijalankan."
+];
+$_SESSION["old_input"] = $oldInput;
+unset($_SESSION["status_validasi"]);
+} elseif (!$recordAda) {
+$_SESSION["form_errors"] = [
+"Data dengan ID tersebut tidak ditemukan."
+];
+unset($_SESSION["old_input"]);
+unset($_SESSION["status_validasi"]);
+$lokasiRedirect = "index.php#contact";
+} else {
+// P14: Menggabungkan pilihan minat menjadi satu teks.
+$minat = implode(", ", $minatValid);
+// P14: Menyiapkan kueri UPDATE dengan kondisi WHERE berdasarkan ID.
+$sqlUpdate = "UPDATE tbl_kontak_2611500022
+SET nama = ?, email = ?, semester = ?, tanggal = ?,
+jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
+WHERE id = ?";
+$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+if ($stmtUpdate) {
+mysqli_stmt_bind_param(
+$stmtUpdate,
+"ssisssssi",
+$nama,
+$email,
+$semesterValid,
+$tanggal,
+$jenisPesan,
+$minat,
+$prodi,
+$pesan,
+$idUpdate
+);
+// Menjalankan kueri UPDATE.
+if (mysqli_stmt_execute($stmtUpdate)) {
+if (mysqli_stmt_affected_rows($stmtUpdate) > 0) {
+$_SESSION["status_validasi"] =
+"Data berhasil diperbarui.";
+} else {
+$_SESSION["status_validasi"] =
+"Tidak ada perubahan data. Nilai yang dikirim sama dengan data sebelumnya.";
+}
+unset($_SESSION["form_errors"]);
+unset($_SESSION["old_input"]);
+// P14: UPDATE berhasil, PRG kembali ke halaman READ.
+$lokasiRedirect = "index.php#contact";
+} else {
+$_SESSION["form_errors"] = [
+"Data gagal diperbarui ke database."
+];
+$_SESSION["old_input"] = $oldInput;
+unset($_SESSION["status_validasi"]);
+}
+mysqli_stmt_close($stmtUpdate);
+} else {
+$_SESSION["form_errors"] = [
+"Kueri pembaruan data gagal disiapkan."
+];
+$_SESSION["old_input"] = $oldInput;
+unset($_SESSION["status_validasi"]);
+}
+}
 } else {
 // Menggabungkan pilihan minat menjadi satu teks.
 $minat = implode(", ", $minatValid);
@@ -201,7 +313,8 @@ unset($_SESSION["status_validasi"]);
 }
 }
 // Mengarahkan kembali browser ke halaman GET.
-header("Location: index.php#contact");
+// P14: PRG ke halaman READ, atau kembali ke formulir edit jika gagal.
+header("Location: " . $lokasiRedirect);
 exit;
 }
 // P12: Mengambil pesan sementara dari session setelah redirect.
@@ -222,6 +335,15 @@ $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 $minatForm = $recordDitemukan
     ? array_map("trim", explode(",", $dataEdit["minat"]))
     : ($oldInput["minat"] ?? []);
+// P14: Jika UPDATE tidak berhasil, tampilkan kembali input sebelumnya.
+if (
+    $recordDitemukan
+    && isset($oldInput["id"])
+    && (int) $oldInput["id"] === (int) $dataEdit["id"]
+) {
+    $nilaiForm = $oldInput;
+    $minatForm = is_array($oldInput["minat"] ?? null) ? $oldInput["minat"] : [];
+}
 // P6
 $nim = "2611500022";
 $namaMahasiswa = "Jason Frans Wijaya";
@@ -378,11 +500,19 @@ saya</a>.
 <?= bersihkan($statusValidasi); ?>
 </p>
 <?php endif; ?>
+<?php if ($modeEdit && !$recordDitemukan): ?>
+<!-- P14: Formulir edit tidak ditampilkan jika record tidak dapat diedit. -->
+<p><a href="index.php#contact">Kembali ke formulir tambah data</a></p>
+<?php else: ?>
 <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
-  <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-  action="index.php" method="post" novalidate
-  <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+  data-validation="contact"
+  action="index.php" method="post" novalidate>
 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+<?php if ($modeEdit): ?>
+<!-- P14: Penanda operasi UPDATE dan kunci utama data yang diubah. -->
+<input type="hidden" name="aksi" value="ubah" />
+<input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+<?php endif; ?>
 <div class="form-group">
 <label for="nama">Nama Lengkap</label><br />
 <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama
@@ -447,15 +577,15 @@ Informatika</option>
 Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
 </div>
 <?php if ($modeEdit): ?>
-  <p>
-    Formulir edit sedang dalam tahap penyajian data.
-    Penyimpanan perubahan akan diterapkan pada P14.
-  </p>
+  <!-- P14 -->
+  <button type="submit">Simpan Perubahan</button>
+  <a class="link-batal" href="index.php#contact">Batal</a>
 <?php else: ?>
   <button type="submit">Kirim</button>
   <button type="reset">Batal</button>
 <?php endif; ?>
 </form>
+<?php endif; ?>
 <?php if (isset($_GET["id"])): ?>
     <p><?= bersihkan($pesanEdit); ?></p>
 <?php endif; ?>
