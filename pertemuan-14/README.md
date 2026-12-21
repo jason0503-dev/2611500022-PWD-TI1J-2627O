@@ -255,6 +255,7 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
 
+## F.5 Penanganan Kesalahan Validasi
 - Pemeriksaan kesalahan: `count($errors) > 0`
 - Session pesan kesalahan: `$_SESSION["form_errors"]`
 - Session nilai masukan: `$_SESSION["old_input"]`
@@ -265,3 +266,19 @@ pesan, minat, program studi, dan pesan.
 **Status:** [Selesai/Belum selesai]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## G.1 Pemeriksaan Keberadaan Record
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_nim`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode SELECT dan pengikatan primary key.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
