@@ -26,3 +26,17 @@ P14.
 - Fokus pengembangan: Validasi dan penyimpanan perubahan data.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P13
+- Direktori sumber: `pertemuan - 13/`
+- Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan]
+- Tampilan profil dan navigasi: [Berfungsi/Tidak berfungsi]
+- Fitur READ: [Data berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Formulir edit: [Data record berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Fitur CREATE: [Berhasil/Tidak berhasil]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
+formulir tambah.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada]
