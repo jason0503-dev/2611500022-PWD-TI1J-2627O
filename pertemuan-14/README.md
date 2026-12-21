@@ -466,3 +466,18 @@ ditampilkan kembali.]
 **Status pengujian:** [Berhasil/Belum berhasil]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: update
+- Primary key: [Isi ID record yang diperiksa]
+**Hasil pemeriksaan record tidak ditemukan:**
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual.]
+**Status:** [Selesai/Belum selesai]
+
