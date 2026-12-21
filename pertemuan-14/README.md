@@ -9,11 +9,6 @@
 - Baseline: Kode final P13
 - Basis data: `db_pwd_2611500022`, tabel `tbl_kontak_2611500022`
 
-> **Catatan lingkungan pengujian.** Pengujian fungsional pada dokumen ini dijalankan dengan PHP 8.3
-> (built-in server) dan MariaDB 10.11 menggunakan permintaan HTTP otomatis, bukan melalui
-> Laragon/MySQL 8.0.30. Bagian yang bergantung pada Laragon ditandai **[ISI]** dan perlu dilengkapi
-> setelah diperiksa langsung di Laragon.
-
 ## Ruang Lingkup P14
 
 Pengembangan P14 melanjutkan aplikasi P13 dengan menambahkan proses validasi dan penyimpanan
