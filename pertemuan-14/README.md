@@ -157,6 +157,16 @@ pada tahap berikutnya.
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
 
+## E.1 Pemeriksaan Metode Permintaan
+- Berkas: `index.php`
+- Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- - Kondisi pemeriksaan: [Tetap tersedia/Tidak tersedia]
+  - - Posisi pemeriksaan: Sebelum pemrosesan data formulir.
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode.]
+**Status:** [Selesai/Belum selesai]
+
+
 
   
 
