@@ -292,3 +292,12 @@ pesan, minat, program studi, dan pesan.
 [Tuliskan hasil pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel.]
 **Status:** [Selesai/Belum selesai]
 
+## G.3 Persiapan Kueri UPDATE
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode persiapan statement.]
+**Status:** [Selesai/Belum selesai]
+
