@@ -346,3 +346,16 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan alur POST, redirect, dan GET pada kode.]
 **Status:** [Selesai/Belum selesai]
+
+## H.2 Penentuan Tujuan Redirect
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kondisi dan tujuan redirect pada kode.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
