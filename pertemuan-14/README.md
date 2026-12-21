@@ -104,6 +104,18 @@ Materi yang telah dipelajari:
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
 pengembangan P14.
 
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: [Ditemukan /Tidak ditemukan]
+- Data lama pada formulir edit: [Ditampilkan/Tidak ditampilkan]
+- Tombol formulir tambah: [Tersedia/Tidak tersedia]
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan struktur formulir pada mode tambah dan edit.]
+**Status pemeriksaan:** [Selesai/Belum selesai]
+
 
   
 
