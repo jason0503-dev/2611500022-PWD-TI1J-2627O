@@ -127,6 +127,21 @@ pengembangan P14.
 **Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
 pada tahap berikutnya.
 
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form - feedback`.
+- Input tersembunyi `aksi`: [Sudah ditambahkan/Belum ditambahkan]
+- Input tersembunyi `id` pada mode edit: [Sudah ditambahkan/Belum ditambahkan]
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: [update/Tidak sesuai]
+- Nilai `id`: [Isi ID record yang diperiksa]
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: [tambah/Tidak sesuai]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[ Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+
 
   
 
